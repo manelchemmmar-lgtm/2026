@@ -1,0 +1,47 @@
+function avg(exam, td, tp){
+  return exam*0.6 + td*0.2 + tp*0.2;
+}
+
+// تحميل البيانات القديمة
+window.onload = function(){
+  let inputs = document.querySelectorAll("input");
+  inputs.forEach(i => {
+    i.value = localStorage.getItem(i.id) || "";
+  });
+};
+
+function saveData(){
+  let inputs = document.querySelectorAll("input");
+  inputs.forEach(i => {
+    localStorage.setItem(i.id, i.value);
+  });
+}
+
+function calculate(){
+
+  saveData();
+
+  let anat = avg(
+    parseFloat(document.getElementById("anat_exam").value || 0),
+    parseFloat(document.getElementById("anat_td").value || 0),
+    parseFloat(document.getElementById("anat_tp").value || 0)
+  );
+
+  let nut = avg(
+    parseFloat(document.getElementById("nut_exam").value || 0),
+    parseFloat(document.getElementById("nut_td").value || 0),
+    parseFloat(document.getElementById("nut_tp").value || 0)
+  );
+
+  let phys = avg(
+    parseFloat(document.getElementById("phys_exam").value || 0),
+    parseFloat(document.getElementById("phys_td").value || 0),
+    parseFloat(document.getElementById("phys_tp").value || 0)
+  );
+
+  let final = (anat + nut + phys) / 3;
+
+  document.getElementById("result").innerHTML =
+    "📌 المعدل النهائي: " + final.toFixed(2);
+
+}
